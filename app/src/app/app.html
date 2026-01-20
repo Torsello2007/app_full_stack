@@ -1,0 +1,27 @@
+<div class="main-container">
+  <div class="task-card">
+    <h1>Lista Task <span>Full Stack</span></h1>
+    
+    <div class="input-group">
+      <input [(ngModel)]="nuovoTask" placeholder="Cosa devi fare oggi?" (keyup.enter)="aggiungi()">
+      <button class="btn-add" (click)="aggiungi()">Aggiungi</button>
+    </div>
+
+    <div class="actions">
+      <button class="btn-clear" (click)="svuotaTutto()">Svuota Tutto</button>
+    </div>
+
+    <ul class="task-list">
+      <li *ngFor="let item of lista()" class="task-item">
+        <span class="task-text">{{ item.title }}</span>
+        <button class="btn-delete" (click)="elimina(item.id)">
+          Elimina
+        </button>
+      </li>
+    </ul>
+
+    <div *ngIf="lista().length === 0" class="empty-state">
+      Non ci sono task. Inizia aggiungendone uno!
+    </div>
+  </div>
+</div>
